@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elsa Miyen XV | Invytia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#3b0410;--rojo:#8e0c22;--oro:#d4af37;--luz:#fbe9a6;--crema:#fdf6e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;background:var(--vino);color:var(--crema);text-align:center;overflow:hidden}
+h2,.cin{font-family:Cinzel,serif}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.gold{background:linear-gradient(100deg,#a67c1e 20%,#fbe9a6 40%,#d4af37 55%,#fff6cf 65%,#a67c1e 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:150}
+section{padding:72px 22px;position:relative;overflow:hidden}
+.dark{background:radial-gradient(circle at 50% 0,var(--rojo),var(--vino) 75%)}
+.light{background:var(--crema);color:var(--vino)}
+h2{font-size:26px;margin-bottom:24px}
+.light h2{color:var(--rojo)}
+.frame{max-width:460px;margin:auto;padding:38px 20px;border:1px solid var(--oro);outline:1px solid var(--oro);outline-offset:6px;border-radius:200px 200px 14px 14px}
+.btn{display:inline-block;margin:6px;padding:14px 26px;border:1px solid var(--oro);border-radius:40px;background:linear-gradient(120deg,#b8902b,#fbe9a6,#b8902b);color:var(--vino);font:700 12px Cinzel,serif;text-decoration:none;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);box-shadow:0 8px 24px #d4af3788}
+/* Sobre */
+#cover{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,var(--rojo),var(--vino) 70%);transition:opacity 1s,visibility 1s}
+#env{width:min(88vw,340px);height:230px;position:relative;background:var(--crema);color:var(--vino);border:2px solid var(--oro);box-shadow:0 30px 60px #0008;margin-bottom:40px;perspective:800px;padding-top:112px}
+#flap{position:absolute;inset:0 0 auto;height:115px;background:linear-gradient(#a3102a,#670617);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s;z-index:2}
+#seal{position:absolute;top:80px;left:calc(50% - 32px);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3bd,#a67c1e);z-index:3;font:700 17px/64px Cinzel,serif;transition:opacity .4s,transform .4s}
+.open #flap{transform:rotateX(180deg)}
+.open #seal{opacity:0;transform:scale(1.8)}
+#env .script{font-size:42px;margin-top:28px;line-height:1}
+/* Hero */
+#hero{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:48px}
+#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.14)}}
+#hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--vino))}
+#hero>div{position:relative;z-index:1}
+#name{font-size:clamp(58px,17vw,128px);font-weight:400;line-height:1.15;color:var(--luz);text-shadow:0 3px 10px #000,0 0 22px #d4af37aa}
+#name span{display:inline-block;opacity:0;padding:0 .02em}
+.go #name span{animation:letter .9s forwards}
+@keyframes letter{from{opacity:0;transform:translateY(40px) rotate(12deg) scale(1.6);filter:blur(8px)}to{opacity:1;transform:none}}
+/* Entradas */
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.l{transform:translateX(-60px)}.rv.r{transform:translateX(60px)}.rv.z{transform:scale(.7)}
+.rv.on{opacity:1;transform:none}
+.big{font-size:40px;line-height:1.2;margin:4px 0}
+#count{display:flex;justify-content:center;gap:10px}
+#count div{width:76px;padding:14px 0;border:1px solid var(--oro);border-radius:40px 40px 8px 8px;background:#0003;font:13px Cinzel,serif}
+#count b{display:block;font-size:30px;color:var(--luz)}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:340px;margin:0 auto 24px}
+#cal span{aspect-ratio:1;display:grid;place-items:center}
+#cal .h{font:700 12px Cinzel,serif;color:var(--rojo)}
+#cal .day{background:var(--rojo);color:var(--luz);border-radius:50%;font-weight:700;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.25);box-shadow:0 0 0 7px #d4af3766}}
+.place{max-width:480px;margin:0 auto 40px;border:1px solid var(--oro);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 18px 40px #3b041033;padding-bottom:18px}
+.place iframe{width:100%;height:240px;border:0;display:block;margin-bottom:16px}
+.place p{padding:0 16px 8px}
+#gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 12vw;scrollbar-width:none}
+#gal img{flex:0 0 min(76vw,300px);height:410px;object-fit:cover;scroll-snap-align:center;border:2px solid var(--oro);border-radius:150px 150px 16px 16px;cursor:pointer}
+input,select,textarea{display:block;width:100%;max-width:420px;margin:0 auto 14px;padding:15px 18px;border:1px solid var(--oro);border-radius:16px;background:#fff;color:var(--vino);font:19px 'Cormorant Garamond',serif}
+#music{position:fixed;right:18px;bottom:18px;z-index:160;display:none}
+#light{position:fixed;inset:0;z-index:170;background:#000e;display:none;padding:20px}
+#light img{width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#name span,.rv{opacity:1;transform:none}#fx{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<audio id="song" src="assets/song.mp3" loop></audio>
+<button class="btn" id="music">Pausar</button>
+<div id="light" onclick="this.style.display='none'"><img alt="Foto ampliada"></div>
+
+<div id="cover">
+  <div id="env"><div id="flap"></div><div id="seal">XV</div>
+    <p class="script">Elsa Miyen</p><p class="cin">Mis XV años</p></div>
+  <button class="btn" id="open">Abrir invitación</button>
+</div>
+
+<main>
+<section id="hero">
+  <img src="assets/1.jpg" alt="Elsa Miyen">
+  <div><p class="cin big gold">Mis XV años</p><h1 class="script" id="name">Elsa Miyen</h1><p class="cin">13 de febrero de 2027</p></div>
+</section>
+
+<section class="dark">
+  <p class="rv" style="max-width:440px;margin:0 auto 36px;font-size:25px;font-style:italic">Con alegría y gratitud, te invitamos a celebrar los XV años de nuestra hija en este día tan esperado.</p>
+  <div class="frame rv z">
+    <h2 class="gold">Mis padres</h2>
+    <p class="script big">Yuriria Jaqueline Tapia Hernández</p><p class="gold big">&amp;</p><p class="script big">Ledins Jose Zaragoza Tapia</p>
+    <h2 class="gold" style="margin-top:36px">Mi padrino</h2>
+    <p class="script big">Jose Luís Tapia Hernández</p>
+  </div>
+</section>
+
+<section class="dark">
+  <h2 class="gold rv">Faltan</h2>
+  <div id="count" class="rv z"></div>
+</section>
+
+<section class="light">
+  <h2 class="rv">Febrero 2027</h2>
+  <div id="cal" class="rv z"></div>
+  <a class="btn rv" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV%20a%C3%B1os%20de%20Elsa%20Miyen&dates=20270213T210000Z/20270214T060000Z&location=Parroquia%20San%20Francisco%20de%20As%C3%ADs%2C%20Huitzila%2C%20Hgo.&details=Recepci%C3%B3n%205%3A00%20p.m.%20en%20Jard%C3%ADn%20Dango%2C%20El%20Carmen">Agregar a mi calendario</a>
+</section>
+
+<section class="light">
+  <div class="place rv l">
+    <iframe loading="lazy" title="Mapa de la parroquia" src="https://maps.google.com/maps?q=19.8131837,-98.9583773&z=16&output=embed"></iframe>
+    <h2>Ceremonia religiosa</h2><p class="cin">3:00 p.m.</p><p>Parroquia San Francisco de Asís<br>Huitzila, Hidalgo</p>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/rhP3mePjMxUnKRpj7">Abrir en Google Maps</a>
+  </div>
+  <div class="place rv r">
+    <iframe loading="lazy" title="Mapa del jardín" src="https://maps.google.com/maps?q=19.884294,-98.9415505&z=16&output=embed"></iframe>
+    <h2>Recepción</h2><p class="cin">5:00 p.m.</p><p>Jardín Dango<br>Carretera México–Pachuca, El Carmen, Hidalgo</p>
+    <a class="btn" target="_blank" href="https://maps.app.goo.gl/qnxfqzBZc8Uf2xAXA">Abrir en Google Maps</a>
+  </div>
+</section>
+
+<section class="dark" style="padding-inline:0">
+  <h2 class="script gold rv" style="font-size:54px">Mis momentos</h2>
+  <p>Desliza y toca una foto para ampliarla</p>
+  <div id="gal" class="rv"></div>
+</section>
+
+<section class="light">
+  <div class="frame rv z">
+    <h2>Código de vestimenta</h2>
+    <p class="big">Formal y cómodo</p>
+    <p>¡Ven listo para disfrutar!<br><strong style="color:var(--rojo)">El color rojo está reservado para la quinceañera.</strong></p>
+  </div>
+</section>
+
+<section class="dark">
+  <h2 class="gold rv">Confirma tu asistencia</h2>
+  <div class="rv">
+    <input id="nom" placeholder="Nombre completo" aria-label="Nombre completo">
+    <select id="asis" aria-label="Asistencia"><option value="Confirmado">Sí, asistiré</option><option value="No asistirá">No podré asistir</option></select>
+    <button class="btn" onclick="confirmar()">Confirmar por WhatsApp</button>
+  </div>
+</section>
+
+<section class="light">
+  <h2 class="rv">Muro de deseos</h2>
+  <div class="rv">
+    <textarea id="msg" rows="4" placeholder="Déjale un mensaje a Elsa Miyen" aria-label="Mensaje"></textarea>
+    <input id="de" placeholder="Tu nombre" aria-label="Tu nombre">
+    <button class="btn" onclick="deseo()">Enviar mensaje</button>
+  </div>
+</section>
+<footer class="cin" style="padding:36px;font-size:11px;color:var(--oro)">Invytia</footer>
+</main>
+
+<script>
+// Pega aquí el Apps Script NUEVO de esta clienta (no reutilices el de otro evento)
+const URL_SCRIPT='';
+const WA='525634720855';
+const $=id=>document.getElementById(id);
+const song=$('song'),music=$('music');
+
+$('name').setAttribute('aria-label','Elsa Miyen');
+$('name').innerHTML=[...'Elsa Miyen'].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*.13}s">${c===' '?'&nbsp;':c}</span>`).join('');
+
+$('gal').innerHTML=[2,3,4,5,6,7,8,9].map(n=>`<img src="assets/${n}.jpg" alt="Foto ${n}" loading="lazy">`).join('');
+$('gal').onclick=e=>{if(e.target.tagName==='IMG'){$('light').firstChild.src=e.target.src;$('light').style.display='block'}};
+
+// Febrero 2027 empieza en lunes
+$('cal').innerHTML=['L','M','M','J','V','S','D'].map(d=>`<span class="h">${d}</span>`).join('')+
+  Array.from({length:28},(_,i)=>`<span class="${i===12?'day':''}">${i+1}</span>`).join('');
+
+const meta=new Date('2027-02-13T15:00:00-06:00');
+function tick(){
+  const s=Math.max(0,Math.floor((meta-Date.now())/1000));
+  $('count').innerHTML=[[s/86400,'Días'],[s/3600%24,'Horas'],[s/60%60,'Min'],[s%60,'Seg']].map(([v,t])=>`<div><b>${Math.floor(v)}</b>${t}</div>`).join('');
+}
+tick();setInterval(tick,1000);
+
+// Destellos dorados y explosión de confeti
+const cv=$('fx'),g=cv.getContext('2d');let P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+const dust=()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.3,vy:Math.random()*.5+.15,r:Math.random()*3+1,t:Math.random()*6});
+for(let i=0;i<45;i++)P.push(dust());
+function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*8+2;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:Math.random()*5+2,t:i,life:100,c:i%3?'#f3d36b':'#d51735'})}}
+(function draw(){
+  g.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.life===undefined||--p.life>0);
+  for(const p of P){
+    p.x+=p.vx;p.y+=p.vy;p.t+=.05;
+    if(p.life)p.vy+=.12;else if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width}
+    const r=p.r*(.5+Math.abs(Math.sin(p.t)));
+    g.fillStyle=p.c||'#f7dc7a';g.globalAlpha=p.life?p.life/100:.75;
+    g.beginPath();g.moveTo(p.x,p.y-r*2);
+    for(const [dx,dy] of [[r*2,0],[0,r*2],[-r*2,0],[0,-r*2]])g.quadraticCurveTo(p.x,p.y,p.x+dx,p.y+dy);
+    g.fill();
+  }
+  requestAnimationFrame(draw);
+})();
+addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,8));
+
+$('open').onclick=()=>{
+  $('env').classList.add('open');$('open').style.visibility='hidden';
+  burst(innerWidth/2,innerHeight/2,140);
+  song.play().catch(()=>music.textContent='Música');
+  music.style.display='block';
+  setTimeout(()=>{
+    $('cover').style.cssText='opacity:0;visibility:hidden';
+    document.body.style.overflow='auto';document.body.style.overflowX='hidden';
+    $('hero').classList.add('go');
+    const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  },1500);
+};
+music.onclick=()=>{if(song.paused){song.play();music.textContent='Pausar'}else{song.pause();music.textContent='Música'}};
+
+// WhatsApp se abre antes de guardar para que el celular no bloquee la ventana
+const abrirWA=t=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');
+const guardar=d=>URL_SCRIPT&&fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:JSON.stringify(d)}).catch(()=>{});
+function confirmar(){
+  const nombre=$('nom').value.trim(),asistencia=$('asis').value;
+  if(!nombre)return alert('Escribe tu nombre para confirmar');
+  abrirWA(`¡Hola! Respuesta para los XV de Elsa Miyen: ${nombre}. Estado: ${asistencia}`);
+  guardar({tipo:'confirmacion',nombre,asistencia});
+}
+function deseo(){
+  const mensaje=$('msg').value.trim(),nombre=$('de').value.trim();
+  if(!mensaje||!nombre)return alert('Escribe tu mensaje y tu nombre');
+  if(URL_SCRIPT){guardar({tipo:'deseo',mensaje,nombre});alert('¡Mensaje enviado!')}
+  else abrirWA(`Mensaje para Elsa Miyen de ${nombre}: ${mensaje}`);
+  $('msg').value=$('de').value='';
+}
+</script>
+</body>
+</html>
