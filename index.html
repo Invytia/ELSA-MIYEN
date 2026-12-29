@@ -31,10 +31,9 @@ h2{font-size:26px;margin-bottom:24px}
 .open #seal{opacity:0;transform:scale(1.8)}
 #env .script{font-size:42px;margin-top:28px;line-height:1}
 /* Hero */
-#hero{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:48px}
-#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-in-out infinite alternate}
-@keyframes zoom{to{transform:scale(1.14)}}
-#hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--vino))}
+#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 50% 45%,#a9102b,var(--vino) 72%)}
+#hero:before{content:"";position:absolute;inset:18px;border:1px solid var(--oro);outline:1px solid var(--oro);outline-offset:5px;border-radius:200px 200px 14px 14px;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 30px #d4af3766,inset 0 0 40px #d4af3744}}
 #hero>div{position:relative;z-index:1}
 #name{font-size:clamp(58px,17vw,128px);font-weight:400;line-height:1.15;color:var(--luz);text-shadow:0 3px 10px #000,0 0 22px #d4af37aa}
 #name span{display:inline-block;opacity:0;padding:0 .02em}
@@ -56,12 +55,8 @@ h2{font-size:26px;margin-bottom:24px}
 .place{max-width:480px;margin:0 auto 40px;border:1px solid var(--oro);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 18px 40px #3b041033;padding-bottom:18px}
 .place iframe{width:100%;height:240px;border:0;display:block;margin-bottom:16px}
 .place p{padding:0 16px 8px}
-#gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 12vw;scrollbar-width:none}
-#gal img{flex:0 0 min(76vw,300px);height:410px;object-fit:cover;scroll-snap-align:center;border:2px solid var(--oro);border-radius:150px 150px 16px 16px;cursor:pointer}
 input,select,textarea{display:block;width:100%;max-width:420px;margin:0 auto 14px;padding:15px 18px;border:1px solid var(--oro);border-radius:16px;background:#fff;color:var(--vino);font:19px 'Cormorant Garamond',serif}
 #music{position:fixed;right:18px;bottom:18px;z-index:160;display:none}
-#light{position:fixed;inset:0;z-index:170;background:#000e;display:none;padding:20px}
-#light img{width:100%;height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#name span,.rv{opacity:1;transform:none}#fx{display:none}}
 </style>
 </head>
@@ -69,7 +64,6 @@ input,select,textarea{display:block;width:100%;max-width:420px;margin:0 auto 14p
 <canvas id="fx"></canvas>
 <audio id="song" src="assets/song.mp3" loop></audio>
 <button class="btn" id="music">Pausar</button>
-<div id="light" onclick="this.style.display='none'"><img alt="Foto ampliada"></div>
 
 <div id="cover">
   <div id="env"><div id="flap"></div><div id="seal">XV</div>
@@ -79,7 +73,6 @@ input,select,textarea{display:block;width:100%;max-width:420px;margin:0 auto 14p
 
 <main>
 <section id="hero">
-  <img src="assets/1.jpg" alt="Elsa Miyen">
   <div><p class="cin big gold">Mis XV años</p><h1 class="script" id="name">Elsa Miyen</h1><p class="cin">13 de febrero de 2027</p></div>
 </section>
 
@@ -115,12 +108,6 @@ input,select,textarea{display:block;width:100%;max-width:420px;margin:0 auto 14p
     <h2>Recepción</h2><p class="cin">5:00 p.m.</p><p>Jardín Dango<br>Carretera México–Pachuca, El Carmen, Hidalgo</p>
     <a class="btn" target="_blank" href="https://maps.app.goo.gl/qnxfqzBZc8Uf2xAXA">Abrir en Google Maps</a>
   </div>
-</section>
-
-<section class="dark" style="padding-inline:0">
-  <h2 class="script gold rv" style="font-size:54px">Mis momentos</h2>
-  <p>Desliza y toca una foto para ampliarla</p>
-  <div id="gal" class="rv"></div>
 </section>
 
 <section class="light">
@@ -161,8 +148,6 @@ const song=$('song'),music=$('music');
 $('name').setAttribute('aria-label','Elsa Miyen');
 $('name').innerHTML=[...'Elsa Miyen'].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*.13}s">${c===' '?'&nbsp;':c}</span>`).join('');
 
-$('gal').innerHTML=[2,3,4,5,6,7,8,9].map(n=>`<img src="assets/${n}.jpg" alt="Foto ${n}" loading="lazy">`).join('');
-$('gal').onclick=e=>{if(e.target.tagName==='IMG'){$('light').firstChild.src=e.target.src;$('light').style.display='block'}};
 
 // Febrero 2027 empieza en lunes
 $('cal').innerHTML=['L','M','M','J','V','S','D'].map(d=>`<span class="h">${d}</span>`).join('')+
