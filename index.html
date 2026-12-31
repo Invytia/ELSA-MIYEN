@@ -139,7 +139,7 @@ input,select,textarea{display:block;width:100%;max-width:420px;margin:0 auto 14p
 </main>
 
 <script>
-// Pega aquí el Apps Script NUEVO de esta clienta (no reutilices el de otro evento)
+// Panel de Google Sheets de Elsa Miyen (no reutilizar en otro evento)
 const URL_SCRIPT='https://script.google.com/macros/s/AKfycbzuOdo1GoASpkKmYoU38zZJdfrMOHhwLTHGlTC7h-3VeC3WAYdZrxJkCjH6MMLbU-3N/exec';
 const WA='525634720855';
 const $=id=>document.getElementById(id);
@@ -199,7 +199,8 @@ music.onclick=()=>{if(song.paused){song.play();music.textContent='Pausar'}else{s
 
 // WhatsApp se abre antes de guardar para que el celular no bloquee la ventana
 const abrirWA=t=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');
-const guardar=d=>URL_SCRIPT&&fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:JSON.stringify(d)}).catch(()=>{});
+// keepalive: el envío termina aunque el celular cambie a WhatsApp
+const guardar=d=>URL_SCRIPT&&fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(d)}).catch(()=>{});
 function confirmar(){
   const nombre=$('nom').value.trim(),asistencia=$('asis').value;
   if(!nombre)return alert('Escribe tu nombre para confirmar');
